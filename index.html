@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="中文数字">
+<meta name="format-detection" content="telephone=no">
+<title>Chinese Number Speaker 中文数字</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <section class="display" aria-label="Typed number">
+    <div class="display-top">
+      <div id="hanzi" class="hanzi" aria-live="polite"></div>
+      <div class="display-actions">
+        <button class="mini" id="btnCopy" type="button">Copy</button>
+        <button class="mini" id="btnBack" type="button" aria-label="Backspace">⌫</button>
+        <button class="mini" id="btnClear" type="button">Clear</button>
+      </div>
+    </div>
+    <div id="digits" class="digits placeholder">Tap a number</div>
+  </section>
+
+  <section class="controls">
+    <button class="action primary" id="btnSpeakAll" type="button"><span class="a-zh">朗读</span><span class="a-en">Speak All</span></button>
+    <button class="action" id="btnSpeed" type="button"><span class="a-zh">速度</span><span class="a-en" id="speedLabel">Normal</span></button>
+    <button class="action didi" id="btnDidi" type="button"><span class="a-zh">滴滴 尾号</span><span class="a-en">手机尾号是…</span></button>
+    <button class="action" id="btnBig" type="button"><span class="a-zh">放大显示</span><span class="a-en">Show Big</span></button>
+  </section>
+
+  <section class="toggles">
+    <button class="toggle on" id="btnYao" type="button" aria-pressed="true">1 = <b>幺</b> yāo <span class="state" id="yaoState">ON</span></button>
+    <span class="hint" id="audioStatus">Loading voice…</span>
+  </section>
+
+  <section class="presets" aria-label="Saved numbers">
+    <div class="preset-list" id="presetList"></div>
+    <button class="preset add" id="btnAddPreset" type="button">＋ Save</button>
+  </section>
+
+  <section class="pad" id="pad" aria-label="Number pad"></section>
+
+  <p class="foot">Works offline after the first load. Add to Home Screen: Share → Add to Home Screen.</p>
+</main>
+
+<div id="big" class="big hidden" role="dialog" aria-label="Big display">
+  <div class="big-inner" id="bigInner">
+    <div class="big-label">手机尾号</div>
+    <div class="big-digits" id="bigDigits"></div>
+    <div class="big-hanzi" id="bigHanzi"></div>
+    <div class="big-actions">
+      <button type="button" id="bigSpeak">🔊 手机尾号是…</button>
+      <button type="button" id="bigFlip">⟲ Flip</button>
+      <button type="button" id="bigClose">✕ Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
